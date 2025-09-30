@@ -10,6 +10,8 @@
   align-items: center;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 h1 {
@@ -30,6 +32,8 @@ textarea {
   font-size: 1rem;
   margin-bottom: 1.2em;
   transition: border 0.3s;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 textarea:focus {
   border: 1.5px solid #ffb347;
@@ -53,6 +57,8 @@ select, input[type="range"] {
   font-size: 1rem;
   outline: none;
   transition: border 0.3s;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 select:focus, input[type="range"]:focus {
   border: 1.5px solid #ffb347;
@@ -63,6 +69,11 @@ select:focus, input[type="range"]:focus {
   display: flex;
   gap: 1em;
   justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 350px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 button, input[type="submit"] {
@@ -91,44 +102,32 @@ button:nth-child(2) {
 
 @media (max-width: 900px) {
   .container {
-    max-width: 90vw;
-    padding: 2em 1em;
+    max-width: 95vw;
   }
-  h1 {
-    font-size: 1.3em;
+  .slider-group {
+    max-width: 95vw;
   }
-  textarea {
-    font-size: 0.98rem;
+  .buttons {
+    max-width: 95vw;
   }
 }
 
 @media (max-width: 600px) {
   .container {
     padding: 1.2em 0.5em;
-    max-width: 98vw;
+    max-width: 99vw;
   }
   h1 {
     font-size: 1.1em;
   }
-  button, input[type="submit"] {
-    padding: 0.7em 1em;
-    font-size: 0.95rem;
-  }
-  textarea {
-    font-size: 0.95rem;
+  .slider-group, .buttons {
+    max-width: 100vw;
   }
 }
 
 @media (max-width: 400px) {
-  .container {
-    padding: 0.5em 0.2em;
+  .container, .slider-group, .buttons {
     max-width: 100vw;
-  }
-  h1 {
-    font-size: 1em;
-  }
-  button, input[type="submit"] {
-    font-size: 0.9rem;
   }
 }
 
@@ -154,12 +153,13 @@ button:nth-child(2) {
 .slider-group {
   display: flex;
   align-items: center;
-  
   gap: 1em;
   margin: 0.7em 0 1.2em 0;
   width: 100%;
   max-width: 350px;
   flex-wrap: nowrap;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .slider-label {
@@ -197,6 +197,7 @@ button:nth-child(2) {
   position: relative;
   overflow: hidden;
   vertical-align: middle;
+  box-sizing: border-box;
 }
 
 .rate-slider::-webkit-slider-thumb, .pitch-slider::-webkit-slider-thumb {
@@ -210,6 +211,7 @@ button:nth-child(2) {
   cursor: pointer;
   transition: border 0.3s, background 0.3s;
   z-index: 2;
+  margin-top: -7px; /* ✅ Centers the thumb */
 }
 .rate-slider:active::-webkit-slider-thumb, .pitch-slider:active::-webkit-slider-thumb {
   border: 3px solid #ffcc33;
@@ -231,11 +233,9 @@ button:nth-child(2) {
   box-shadow: 0 2px 6px rgba(0,0,0,0.18);
   cursor: pointer;
   transition: border 0.3s, background 0.3s;
+  margin-top: 0;
 }
-.rate-slider:active::-moz-range-thumb, .pitch-slider:active::-moz-range-thumb {
-  border: 3px solid #ffcc33;
-  background: #ffb347;
-}
+
 .rate-slider::-moz-range-track, .pitch-slider::-moz-range-track {
   height: 8px;
   border-radius: 6px;
@@ -251,10 +251,7 @@ button:nth-child(2) {
   box-shadow: 0 2px 6px rgba(0,0,0,0.18);
   cursor: pointer;
   transition: border 0.3s, background 0.3s;
-}
-.rate-slider:active::-ms-thumb, .pitch-slider:active::-ms-thumb {
-  border: 3px solid #ffcc33;
-  background: #ffb347;
+  margin-top: 0; 
 }
 .rate-slider::-ms-fill-lower, .pitch-slider::-ms-fill-lower {
   background: #ffb347;
@@ -288,46 +285,4 @@ input[type="range"].pitch-slider {
     min-width: 0;
     max-width: 100%;
   }
-}
-
-
-.rate-slider::-webkit-slider-thumb, 
-.pitch-slider::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #232526;
-  border: 3px solid #ffb347;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-  cursor: pointer;
-  transition: border 0.3s, background 0.3s;
-  z-index: 2;
-  margin-top: -7px; /* ✅ Centers the thumb */
-}
-
-.rate-slider::-moz-range-thumb, 
-.pitch-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #232526;
-  border: 3px solid #ffb347;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-  cursor: pointer;
-  transition: border 0.3s, background 0.3s;
-  margin-top: 0;
-}
-
-.rate-slider::-ms-thumb, 
-.pitch-slider::-ms-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #232526;
-  border: 3px solid #ffb347;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-  cursor: pointer;
-  transition: border 0.3s, background 0.3s;
-  margin-top: 0; 
 }
